@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manage Resources — DisasterAid</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">⚠️ Admin Panel</div>
+  <div>
+    <a href="dashboard.html">Reports</a>
+    <a href="../php/logout.php" style="color:var(--red)">Logout</a>
+  </div>
+</nav>
+<div class="container">
+  <div class="page-title">MANAGE RESOURCES</div>
+  <p class="page-sub">Add aid materials for users to view</p>
+  <div class="grid-2">
+    <div class="card">
+      <h2>ADD RESOURCE</h2>
+      <div id="alert" class="alert" style="display:none"></div>
+      <div class="form-group"><label>Resource Name</label>
+        <input type="text" id="rname" placeholder="e.g. Food, Water, Medicines"></div>
+      <div class="form-group"><label>Quantity</label>
+        <input type="number" id="qty" placeholder="e.g. 500"></div>
+      <div class="form-group"><label>Location</label>
+        <input type="text" id="loc" placeholder="Distribution center"></div>
+      <div class="form-group"><label>Contact</label>
+        <input type="text" id="contact" placeholder="Phone number"></div>
+      <button class="btn btn-green" style="width:100%" onclick="addResource()">Add Resource</button>
+    </div>
+    <div>
+      <h3 style="color:#fff;margin-bottom:16px">CURRENT RESOURCES</h3>
+      <div id="resources-grid" style="display:flex;flex-direction:column;gap:14px"></div>
+    </div>
+  </div>
+</div>
+<script src="../js/main.js"></script>
+<script>
+loadResources('resources-grid');
+function addResource() {
+  const resource_name = document.getElementById('rname').value;
+  const quantity = document.getElementById('qty').value;
+  const location = document.getElementById('loc').value;
+  const contact = document.getElementById('contact').value;
+  if (!resource_name || !quantity || !location || !contact) return showAlert('All fields required.');
+  fetch('../php/add-resource.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({resource_name, quantity, location, contact})
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res.success) { showAlert('Resource added!', 'success'); loadResources('resources-grid'); }
+    else showAlert(res.message);
+  });
+}
+</script>
+</body>
+</html>

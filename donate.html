@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate Resources — DisasterAid</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">⚠️ DisasterAid</div>
+  <div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="request.html">Request Resource</a>
+    <a href="php/logout.php" style="color:var(--red)">Logout</a>
+  </div>
+</nav>
+<div class="container" style="max-width:520px">
+  <div class="card">
+    <h2>🎁 DONATE RESOURCES</h2>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:0.9rem">
+      Your donation will be reviewed by admin before listing.
+    </p>
+    <div id="alert" class="alert" style="display:none"></div>
+    <div class="form-group">
+      <label>Resource Name</label>
+      <input type="text" id="rname" placeholder="e.g. Food, Water, Medicines">
+    </div>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" id="qty" placeholder="e.g. 100">
+    </div>
+    <div class="form-group">
+      <label>Pickup Location</label>
+      <input type="text" id="loc" placeholder="Your area / city">
+    </div>
+    <div class="form-group">
+      <label>Contact Number</label>
+      <input type="text" id="contact" placeholder="Your phone number">
+    </div>
+    <button class="btn btn-red" style="width:100%" onclick="submitDonation()">Submit Donation</button>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+function submitDonation() {
+  const resource_name = document.getElementById('rname').value;
+  const quantity      = document.getElementById('qty').value;
+  const location      = document.getElementById('loc').value;
+  const contact       = document.getElementById('contact').value;
+  if (!resource_name || !quantity || !location || !contact)
+    return showAlert('All fields required.');
+  fetch('http://localhost/disaster-relief/php/donate-resource.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ resource_name, quantity, location, contact })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res.success) showAlert(res.message, 'success');
+    else showAlert(res.message);
+  });
+}
+</script>
+</body>
+</html>

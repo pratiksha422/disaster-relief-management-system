@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Request Resource — DisasterAid</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <div class="logo">⚠️ DisasterAid</div>
+  <div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="donate.html">Donate</a>
+    <a href="php/logout.php" style="color:var(--red)">Logout</a>
+  </div>
+</nav>
+<div class="container" style="max-width:520px">
+  <div class="card">
+    <h2>🆘 REQUEST RESOURCES</h2>
+    <p style="color:var(--muted);margin-bottom:20px;font-size:0.9rem">
+      Submit a request — admin will approve based on availability.
+    </p>
+    <div id="alert" class="alert" style="display:none"></div>
+    <div class="form-group">
+      <label>Resource Needed</label>
+      <input type="text" id="rname" placeholder="e.g. Food, Water, Medicines">
+    </div>
+    <div class="form-group">
+      <label>Quantity</label>
+      <input type="number" id="qty" placeholder="e.g. 10">
+    </div>
+    <div class="form-group">
+      <label>Reason</label>
+      <textarea id="reason" placeholder="Why do you need this resource?"></textarea>
+    </div>
+    <button class="btn btn-red" style="width:100%" onclick="submitRequest()">Submit Request</button>
+  </div>
+</div>
+<script src="js/main.js"></script>
+<script>
+function submitRequest() {
+  const resource_name = document.getElementById('rname').value;
+  const quantity      = document.getElementById('qty').value;
+  const reason        = document.getElementById('reason').value;
+  if (!resource_name || !quantity || !reason)
+    return showAlert('All fields required.');
+  fetch('http://localhost/disaster-relief/php/request-resource.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ resource_name, quantity, reason })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res.success) showAlert(res.message, 'success');
+    else showAlert(res.message);
+  });
+}
+</script>
+</body>
+</html>

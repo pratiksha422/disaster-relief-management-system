@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DisasterAid — Relief Management</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚠️ DisasterAid</div>
+  <div>
+    <a href="register.html">Register</a>
+    <a href="admin/login.html">Admin</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>DISASTER <span>RELIEF</span><br>MANAGEMENT</h1>
+  <p>Report emergencies. Access resources. Save lives.</p>
+  <a href="register.html" class="btn btn-red">Get Started</a>
+  &nbsp;
+  <a href="#login" class="btn btn-outline">Login</a>
+</div>
+
+<div class="container" id="login" style="max-width:440px">
+  <div class="card">
+    <h2>LOGIN</h2>
+    <div id="alert" class="alert" style="display:none"></div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="password" placeholder="••••••••">
+    </div>
+    <button class="btn btn-red" style="width:100%" onclick="doLogin()">Login</button>
+    <p style="margin-top:16px;color:#888;font-size:0.88rem">
+      No account? <a href="register.html" style="color:var(--red)">Register here</a>
+    </p>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function doLogin() {
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  if (!email || !password) return showAlert('Fill all fields.');
+  fetch('php/login.php', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({email, password})
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (res.success) window.location.href = 'dashboard.html';
+    else showAlert(res.message);
+  });
+}
+</script>
+</body>
+</html>
